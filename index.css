@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: #090b0c;
+    color: #d4d4d8;
+    font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", "PingFang SC", "Microsoft YaHei", monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* 自定义暗色终端滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1012;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272c30;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f474e;
+}
+
+/* 终端闪烁光标 */
+.typing-caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.15em;
+  background-color: #22c55e;
+  vertical-align: middle;
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes terminal-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-terminal-in {
+  animation: terminal-fade-up 0.22s ease-out both;
+}
+
+@keyframes ending-paragraph-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ending-fade {
+  will-change: opacity, transform;
+  animation: ending-paragraph-fade 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 可选克制 CRT 扫描线（默认微弱护眼，不干扰文本阅读与鼠标划选） */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+.crt-vignette {
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.55);
+}
+
+/* 隐藏文字彩蛋：背景同色，纯 PC 鼠标拖选反白即可显现 */
+.hidden-secret-text {
+  color: #090b0c;
+  user-select: text;
+}
+
+.hidden-secret-text::selection {
+  background-color: #dc2626;
+  color: #fef2f2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret,
+  .animate-terminal-in,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

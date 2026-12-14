@@ -3,48 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>电脑逃生</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      /* Custom Scrollbar for Terminal feel */
-      ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #18181b; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #3f3f46; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #52525b; 
-      }
-      .typing-caret {
-        display: inline-block;
-        width: 8px;
-        height: 1.2em;
-        background-color: #22c55e;
-        vertical-align: middle;
-        animation: blink 1s step-end infinite;
-      }
-      @keyframes blink {
-        50% { opacity: 0; }
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
-  }
-}
-</script>
-</head>
-  <body class="bg-black text-zinc-300 font-mono overflow-hidden">
+    <meta
+      name="description"
+      content="《电脑逃生》——一款纯前端 Linux 终端解谜游戏。你在老机房终端里失忆苏醒，通过指令探索文件、破解加密目录、辨别真假证据，揭开“未来之星”公司的秘密并逃出生天。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="电脑逃生 // Linux 终端悬疑解谜" />
+    <meta
+      property="og:description"
+      content="你在一台与外界断开连接的老旧 Linux 电脑里醒来，失去了全部记忆。翻开目录、破解加密、识破病毒伪证，在被彻底清除前把真相送出去。"
+    />
+    <meta property="og:url" content="https://escape-computer.hedyyy.cn/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="电脑逃生 // Linux 终端悬疑解谜" />
+    <meta
+      name="twitter:description"
+      content="纯前端 Linux 终端悬疑解谜游戏：探索老机房文件系统、破解加密目录、辨别真假证据逃出生天。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Escape Computer</title>
+  </head>
+  <body class="bg-[#090b0c] text-zinc-300 font-mono overflow-hidden">
     <div id="root"></div>
     <script type="module" src="./index.tsx"></script>
   </body>
